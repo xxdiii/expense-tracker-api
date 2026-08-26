@@ -2,6 +2,7 @@ import express from 'express';
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js"
 import { authenticate } from './middleware/auth.middleware.js';
+import transactionRoutes from "./routes/transaction.routes.js"
 
 const app = express();
 
@@ -15,13 +16,7 @@ app.get('/', (req, res) => {
 });
 
 app.use("/api/auth",authRoutes);
-
-app.get("/api/protected", authenticate, (req, res) => {
-    res.json({
-        message: "You accessed a protected route",
-        userId: req.user.userId
-    });
-});
+app.use("/api/transactions", transactionRoutes);
 
 
 export default app;
