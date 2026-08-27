@@ -365,3 +365,37 @@ export const   updateTransaction = async (req,res)=>{
 
 
 }
+
+export const deleteTransaction = async (req,res)=>{
+    try {
+        const { id } = req.params;
+
+        if(!mongoose.Types.ObjectId.isValid(id)){
+            return res.status(400).json({
+                message: "Invalid transaction ID"
+            });
+        }
+
+        const transaction = await Transaction.findOneAndDelete({
+            _id: id,
+            user: req.user.userId
+        })
+
+        if(!transaction){
+            return res.status(404).json({
+                message: "Transaction not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Transaction deleted successfully"
+        });
+
+    } catch (error) {
+        console.error("Delete transaction error:", error);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+}
