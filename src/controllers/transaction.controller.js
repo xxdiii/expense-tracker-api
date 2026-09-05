@@ -1,7 +1,7 @@
 import Transaction from "../models/Transaction.js";
 import mongoose, { mongo } from "mongoose";
 
-export const createTransaction = async (req,res)=>{
+export const createTransaction = async (req,res,next)=>{
     try {
         
         const {type, amount, category, description, date } = req.body;
@@ -47,15 +47,11 @@ export const createTransaction = async (req,res)=>{
         });
 
     } catch (error) {
-        console.error("Create transaction error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }
 
-export const getTransactions = async (req,res)=>{
+export const getTransactions = async (req,res,next)=>{
     try {
         const { type, category, search, from, to, minAmount, maxAmount} = req.query;
 
@@ -186,15 +182,11 @@ export const getTransactions = async (req,res)=>{
             }
         });
     } catch (error) {
-        console.error("Get transactions error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }
 
-export const getTransaction = async (req,res)=>{
+export const getTransaction = async (req,res,next)=>{
     try {
         const { id } = req.params;
 
@@ -221,15 +213,11 @@ export const getTransaction = async (req,res)=>{
 
 
     } catch (error) {
-        console.error("Get transaction error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }
 
-export const   updateTransaction = async (req,res)=>{
+export const   updateTransaction = async (req,res,next)=>{
     try {
         const { id } = req.params;
     
@@ -356,17 +344,13 @@ export const   updateTransaction = async (req,res)=>{
         });
 
     } catch (error) {
-        console.error("Update transaction error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 
 
 }
 
-export const deleteTransaction = async (req,res)=>{
+export const deleteTransaction = async (req,res,next)=>{
     try {
         const { id } = req.params;
 
@@ -392,10 +376,6 @@ export const deleteTransaction = async (req,res)=>{
         });
 
     } catch (error) {
-        console.error("Delete transaction error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }

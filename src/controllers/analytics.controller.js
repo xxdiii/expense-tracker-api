@@ -3,6 +3,7 @@ import Transaction from "../models/Transaction.js";
 
 export const getSummary = async (req,res,next)=>{
     try {
+        
         const userId = new mongoose.Types.ObjectId(req.user.userId);
 
         const result = await Transaction.aggregate([
@@ -51,7 +52,7 @@ export const getSummary = async (req,res,next)=>{
     }
 };
 
-export const getCategories = async (req,res)=>{
+export const getCategories = async (req,res,next)=>{
     try {
         const userId = new mongoose.Types.ObjectId(req.user.userId);
 
@@ -86,15 +87,11 @@ export const getCategories = async (req,res)=>{
         })
 
     } catch (error) {
-        console.error("Get category error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }
 
-export const getMonthlySummary = async (req,res)=>{
+export const getMonthlySummary = async (req,res,next)=>{
     try {
         
         const userId = new mongoose.Types.ObjectId(req.user.userId);
@@ -151,10 +148,6 @@ export const getMonthlySummary = async (req,res)=>{
         })
 
     } catch (error) {
-        console.error("Get monthly error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }

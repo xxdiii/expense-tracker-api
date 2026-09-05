@@ -2,7 +2,7 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-export const register = async (req,res)=>{
+export const register = async (req,res,next)=>{
     try {
         const { name, email, password}=req.body;
 
@@ -38,13 +38,11 @@ export const register = async (req,res)=>{
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: "Internal server error"
-        })
+        next(error);
     }
 }
 
-export const login = async (req,res)=>{
+export const login = async (req,res,next)=>{
     try {
         const { email, password } = req.body;
 
@@ -88,10 +86,6 @@ export const login = async (req,res)=>{
         });
 
     } catch (error) {
-        console.error("Login error:", error);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        next(error);
     }
 }
