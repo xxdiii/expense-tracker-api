@@ -6,12 +6,42 @@ export const register = async (req,res,next)=>{
     try {
         const { name, email, password}=req.body;
 
-        if (!name || !email || !password) {
+        
+
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string"
+        ) {
+            return res.status(400).json({
+                message: "Name, email and password must be strings"
+            });
+        }
+
+        const trimmedName = name.trim();
+        const normalizedEmail = email.trim().toLowerCase(); 
+        
+
+        if (!trimmedName || !normalizedEmail || !password.trim()) {
             return res.status(400).json({
                 message: "Name, email and password are required"
             })
         }
-        const normalizedEmail = email.trim().toLowerCase(); 
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters long"
+            });
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: "Invalid email format"
+            });
+        }
+
         const existingUser = await User.findOne({ email: normalizedEmail});
 
         if (existingUser){
@@ -23,7 +53,7 @@ export const register = async (req,res,next)=>{
         const hashedPassword = await bcrypt.hash(password,12);
 
         const user = await User.create({
-            name: name.trim(),
+            name: trimmedName,
             email: normalizedEmail,
             password: hashedPassword
         });
@@ -52,12 +82,29 @@ export const login = async (req,res,next)=>{
             })
         }
 
+        if (
+            typeof email !== "string" ||
+            typeof password !== "string"
+        ) {
+            return res.status(400).json({
+                message: "Email and password must be strings"
+            });
+        }
+
         const normalizedEmail = email.trim().toLowerCase();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: "Invalid email format"
+            });
+        }
 
         const user = await User.findOne({email: normalizedEmail})
 
         if(!user){
-            return res.status(400).json({
+            return res.status(401).json({
                 message: "Invalid email or password"
             })
         }

@@ -4,12 +4,14 @@ import authRoutes from "./routes/auth.routes.js"
 import transactionRoutes from "./routes/transaction.routes.js"
 import analyticsRoutes from "./routes/analytics.routes.js";
 import { errorHandler } from './middleware/error.middleware.js';
+import helmet from "helmet";
 
 
 const app = express();
 
+app.use(helmet());  
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 app.get('/', (req, res) => {
   res.json({
